@@ -1472,6 +1472,53 @@ two categories:
     Get an attribute of an object.  (See :ref:`variables`)
 
 
+.. _operator-precedence:
+
+Operator Precedence
+~~~~~~~~~~~~~~~~~~~
+
+Expressions are evaluated according to operator precedence. Operators with
+higher precedence are applied before operators with lower precedence. Binary
+operators with the same precedence are evaluated from left to right
+(left-associative), including ``**``, unlike Python where chained
+exponentiation is right-associative. Use parentheses to group an expression and
+make the intended order explicit.
+
+The following table lists operators from highest to lowest precedence:
+
+==================  =============================================
+Precedence          Operators
+==================  =============================================
+1 (highest)         ``()``, ``.``, ``[]`` (call, attribute, subscript)
+2                   unary ``+``, ``-``
+3                   ``|`` (filter), ``is`` (test)
+4                   ``**``
+5                   ``*``, ``/``, ``//``, ``%``
+6                   ``~``
+7                   binary ``+``, ``-``
+8                   ``==``, ``!=``, ``>``, ``>=``, ``<``, ``<=``,
+                    ``in``, ``not in``
+9                   ``not``
+10                  ``and``
+11                  ``or``
+12 (lowest)          ``a if b else c``
+==================  =============================================
+
+For example:
+
+- ``{{ 1 + 2 * 3 }}`` is evaluated as ``{{ 1 + (2 * 3) }}`` and returns
+  ``7``.
+- ``{{ 1 + "2" | int }}`` is evaluated as ``{{ 1 + ("2" | int) }}`` and
+  returns ``3``.
+- ``{{ xs | length > 0 }}`` is evaluated as ``{{ (xs | length) > 0 }}``.
+- ``{{ 1 + 2 - 3 }}`` is evaluated as ``{{ (1 + 2) - 3 }}`` and returns
+  ``0``.
+- ``{{ 3 ** 2 ** 3 }}`` is evaluated as ``{{ (3 ** 2) ** 3 }}`` and returns
+  ``729``, unlike Python.
+
+Comparisons can be chained like in Python, such as ``1 < 2 < 3``.
+
+
 .. _if-expression:
 
 If Expression
